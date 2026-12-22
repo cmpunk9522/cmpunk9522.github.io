@@ -1,0 +1,32 @@
+游戏音频来源说明
+==================
+
+一、音效 (sfx/)
+1. Kenney "Sci-Fi Sounds" (CC0 1.0 Public Domain)
+   https://kenney.nl/assets/sci-fi-sounds
+   - shoot_basic.ogg        ← laserSmall_000
+   - shoot_double.ogg       ← laserSmall_002
+   - shoot_spread.ogg       ← laserRetro_001
+   - shoot_homing.ogg       ← laserRetro_003
+   - shoot_flame.ogg        ← laserLarge_002
+   - hit.ogg                ← impactMetal_001
+   - shield_hit.ogg         ← forceField_003
+   - explosion_0/1/2.ogg    ← explosionCrunch_000/001/002
+   - explosion_big.ogg      ← explosionCrunch_004
+   - boss_explosion.ogg     ← lowFrequency_explosion_000
+   - boss_appear.ogg        ← lowFrequency_explosion_001
+   - ultimate.ogg           ← forceField_004
+
+2. Kenney "Interface Sounds" (CC0 1.0 Public Domain)
+   https://kenney.nl/assets/interface-sounds
+   - pickup.ogg             ← confirmation_001
+
+二、背景音乐 (bgm/)
+1. menu.mp3   "Space Shooter Loop" by Pro Sensory — CC0
+   https://opengameart.org/content/space-shooter-loop
+2. level.mp3  "8-bit Epic Space Shooter Music" by HydroGene — CC0
+   https://opengameart.org/content/8-bit-epic-space-shooter-music
+3. boss.mp3   "Battle Zero" by Bobjt — CC0
+   https://opengameart.org/content/battle-zero
+
+以上音频均为 CC0（公共领域）协议，可自由用于个人及商业项目，无需署名（此处保留出处以便追溯）。
