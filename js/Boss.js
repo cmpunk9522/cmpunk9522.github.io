@@ -289,7 +289,7 @@ class Boss {
     }
 
     /**
-     * 绘制Boss - 纯几何图形
+     * 绘制Boss - 精灵图绘制
      */
     draw(ctx) {
         if (!this.active || !this.boss) return;
@@ -314,13 +314,18 @@ class Boss {
         ctx.shadowBlur = 30;
         ctx.shadowColor = boss.color;
 
-        // 几何绘制Boss
-        switch (boss.level) {
-            case 1: this._drawBoss1(ctx, x, y, boss); break;
-            case 2: this._drawBoss2(ctx, x, y, boss); break;
-            case 3: this._drawBoss3(ctx, x, y, boss); break;
-            case 4: this._drawBoss4(ctx, x, y, boss); break;
-            case 5: this._drawBoss5(ctx, x, y, boss); break;
+        const keys = { 1: 'boss_crab', 2: 'boss_bee', 3: 'boss_dragon', 4: 'boss_giant', 5: 'boss_ship' };
+        const img = Assets.img(keys[boss.level]);
+
+        let drawH = boss.height;
+        if (img) {
+            const maxW = boss.width * 1.7;
+            const maxH = boss.height * 1.7;
+            const scale = Math.min(maxW / img.naturalWidth, maxH / img.naturalHeight);
+            const w = img.naturalWidth * scale;
+            const h = img.naturalHeight * scale;
+            drawH = h;
+            ctx.drawImage(img, x - w / 2, y - h / 2, w, h);
         }
 
         // Boss名称
@@ -328,195 +333,9 @@ class Boss {
         ctx.fillStyle = '#fff';
         ctx.font = 'bold 14px Arial';
         ctx.textAlign = 'center';
-        ctx.fillText(boss.name, x, y - boss.height / 2 - 15);
+        ctx.fillText(boss.name, x, Math.max(y - drawH / 2 - 15, 16));
 
         ctx.restore();
-    }
-
-    /**
-     * 绘制第1关Boss - 巨钳蟹
-     */
-    _drawBoss1(ctx, x, y, boss) {
-        ctx.fillStyle = '#e17055';
-        ctx.beginPath();
-        ctx.ellipse(x, y, 30, 20, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#d63031';
-        ctx.beginPath();
-        ctx.ellipse(x - 35, y + 5, 15, 10, -0.3, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.ellipse(x + 35, y + 5, 15, 10, 0.3, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#fff';
-        ctx.beginPath();
-        ctx.arc(x - 10, y - 10, 6, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(x + 10, y - 10, 6, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#2d3436';
-        ctx.beginPath();
-        ctx.arc(x - 10, y - 10, 3, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(x + 10, y - 10, 3, 0, Math.PI * 2);
-        ctx.fill();
-    }
-
-    /**
-     * 绘制第2关Boss - 巨蜂王
-     */
-    _drawBoss2(ctx, x, y, boss) {
-        ctx.fillStyle = 'rgba(253, 203, 110, 0.3)';
-        ctx.beginPath();
-        ctx.ellipse(x - 25, y - 10, 20, 12, -0.5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.ellipse(x + 25, y - 10, 20, 12, 0.5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#fdcb6e';
-        ctx.beginPath();
-        ctx.ellipse(x, y, 25, 30, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#2d3436';
-        for (let i = -1; i <= 1; i++) {
-            ctx.fillRect(x - 20, y + i * 10 - 3, 40, 6);
-        }
-        ctx.fillStyle = '#fff';
-        ctx.beginPath();
-        ctx.arc(x - 8, y - 15, 5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(x + 8, y - 15, 5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#e17055';
-        ctx.beginPath();
-        ctx.arc(x - 8, y - 15, 2.5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(x + 8, y - 15, 2.5, 0, Math.PI * 2);
-        ctx.fill();
-    }
-
-    /**
-     * 绘制第3关Boss - 熔岩龙
-     */
-    _drawBoss3(ctx, x, y, boss) {
-        ctx.fillStyle = '#ff6348';
-        ctx.beginPath();
-        ctx.moveTo(x, y - 35);
-        ctx.lineTo(x + 40, y);
-        ctx.lineTo(x + 30, y + 30);
-        ctx.lineTo(x, y + 20);
-        ctx.lineTo(x - 30, y + 30);
-        ctx.lineTo(x - 40, y);
-        ctx.closePath();
-        ctx.fill();
-        ctx.fillStyle = '#e17055';
-        ctx.beginPath();
-        ctx.moveTo(x - 20, y - 10);
-        ctx.lineTo(x - 50, y - 30);
-        ctx.lineTo(x - 40, y);
-        ctx.closePath();
-        ctx.fill();
-        ctx.beginPath();
-        ctx.moveTo(x + 20, y - 10);
-        ctx.lineTo(x + 50, y - 30);
-        ctx.lineTo(x + 40, y);
-        ctx.closePath();
-        ctx.fill();
-        ctx.fillStyle = '#ffd700';
-        ctx.beginPath();
-        ctx.arc(x - 10, y - 15, 5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(x + 10, y - 15, 5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#2d3436';
-        ctx.beginPath();
-        ctx.arc(x - 10, y - 15, 2, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(x + 10, y - 15, 2, 0, Math.PI * 2);
-        ctx.fill();
-    }
-
-    /**
-     * 绘制第4关Boss - 冰霜巨人
-     */
-    _drawBoss4(ctx, x, y, boss) {
-        ctx.fillStyle = '#74b9ff';
-        ctx.fillRect(x - 25, y - 30, 50, 60);
-        ctx.fillRect(x - 20, y - 45, 40, 25);
-        ctx.fillRect(x - 40, y - 15, 20, 40);
-        ctx.fillRect(x + 20, y - 15, 20, 40);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
-        for (let i = 0; i < 5; i++) {
-            const cx = x - 15 + i * 8;
-            const cy = y - 20 + Math.sin(i * 2) * 10;
-            ctx.beginPath();
-            ctx.moveTo(cx, cy - 5);
-            ctx.lineTo(cx + 3, cy);
-            ctx.lineTo(cx, cy + 5);
-            ctx.lineTo(cx - 3, cy);
-            ctx.closePath();
-            ctx.fill();
-        }
-        ctx.fillStyle = '#fff';
-        ctx.beginPath();
-        ctx.arc(x - 8, y - 35, 4, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(x + 8, y - 35, 4, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#0984e3';
-        ctx.beginPath();
-        ctx.arc(x - 8, y - 35, 2, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(x + 8, y - 35, 2, 0, Math.PI * 2);
-        ctx.fill();
-    }
-
-    /**
-     * 绘制第5关Boss - 终极战舰
-     */
-    _drawBoss5(ctx, x, y, boss) {
-        ctx.fillStyle = '#a29bfe';
-        ctx.beginPath();
-        ctx.moveTo(x, y - 40);
-        ctx.lineTo(x + 50, y - 10);
-        ctx.lineTo(x + 45, y + 30);
-        ctx.lineTo(x, y + 20);
-        ctx.lineTo(x - 45, y + 30);
-        ctx.lineTo(x - 50, y - 10);
-        ctx.closePath();
-        ctx.fill();
-        ctx.fillStyle = '#6c5ce7';
-        ctx.fillRect(x - 30, y - 5, 15, 20);
-        ctx.fillRect(x + 15, y - 5, 15, 20);
-        ctx.fillStyle = '#ffd700';
-        ctx.shadowBlur = 20;
-        ctx.shadowColor = '#ffd700';
-        ctx.beginPath();
-        ctx.arc(x, y, 12, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.shadowBlur = 0;
-        ctx.fillStyle = '#fff';
-        ctx.beginPath();
-        ctx.arc(x, y, 5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(x - 35, y - 20);
-        ctx.lineTo(x + 35, y - 20);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(x - 40, y);
-        ctx.lineTo(x + 40, y);
-        ctx.stroke();
     }
 
     /**

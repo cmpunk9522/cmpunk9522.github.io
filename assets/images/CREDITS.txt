@@ -1,0 +1,14 @@
+游戏内图片来源说明
+==================
+
+1. 飞机 / 敌机 / 子弹 / 道具 / 引擎火焰 / 敌弹激光
+   来源: Kenney "Space Shooter Remastered" (CC0 1.0 Public Domain)
+   https://kenney.nl/assets/space-shooter-remastered
+   已做二次处理: 裁剪、缩放、去底色、调色/染色、统一尺寸。
+
+2. Boss (boss_crab / boss_bee / boss_dragon / boss_giant / boss_ship)
+   与关卡背景 (bg_level1 ~ bg_level5)
+   来源: 本项目使用 AI 图像生成后抠图/裁剪/缩放得到。
+   Boss 原图以纯色背景生成后抠除背景并裁边。
+
+以上素材均可自由用于本项目；Kenney 素材为 CC0 协议，无需署名（此处保留出处以便追溯）。

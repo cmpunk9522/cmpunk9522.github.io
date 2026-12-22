@@ -220,7 +220,7 @@ class Bullet {
     }
 
     /**
-     * 绘制所有子弹 - 纯几何图形
+     * 绘制所有子弹 - 精灵图绘制
      */
     draw(ctx) {
         // 先绘制激光束（在普通子弹下方）
@@ -237,14 +237,22 @@ class Bullet {
             } else if (b.type === 'laser') {
                 // 激光由 laserBeam 系统绘制，跳过
             } else {
-                // 普通几何子弹
-                ctx.shadowBlur = 15;
-                ctx.shadowColor = b.color;
-                ctx.fillStyle = b.color;
-                ctx.fillRect(b.x - b.width / 2, b.y - b.height / 2, b.width, b.height);
-                // 拖尾效果
-                ctx.fillStyle = b.color + '40';
-                ctx.fillRect(b.x - b.width / 2, b.y - b.height / 2 - b.vy * 0.5, b.width, b.height + b.vy * 0.5);
+                const img = Assets.img('bullet_' + b.type);
+                if (img) {
+                    const w = b.width * 1.9;
+                    const h = b.height * 2.0;
+                    ctx.translate(b.x, b.y);
+                    ctx.rotate(Math.atan2(b.vy, b.vx) + Math.PI / 2);
+                    ctx.shadowBlur = 12;
+                    ctx.shadowColor = b.color;
+                    ctx.drawImage(img, -w / 2, -h / 2, w, h);
+                } else {
+                    // 兜底几何子弹
+                    ctx.shadowBlur = 15;
+                    ctx.shadowColor = b.color;
+                    ctx.fillStyle = b.color;
+                    ctx.fillRect(b.x - b.width / 2, b.y - b.height / 2, b.width, b.height);
+                }
             }
 
             ctx.restore();
@@ -253,18 +261,35 @@ class Bullet {
         // 绘制敌人子弹
         for (const b of this.enemyBullets) {
             ctx.save();
-            ctx.shadowBlur = 10;
-            ctx.shadowColor = b.color;
-            ctx.fillStyle = b.color;
-            ctx.beginPath();
-            ctx.arc(b.x, b.y, b.width / 2, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
-            ctx.beginPath();
-            ctx.arc(b.x - 1, b.y - 1, b.width / 4, 0, Math.PI * 2);
-            ctx.fill();
+            const img = Assets.img(this._enemyBulletKey(b.color));
+            if (img) {
+                const w = b.width * 1.5;
+                const h = b.width * 4.5;
+                ctx.translate(b.x, b.y);
+                ctx.rotate(Math.atan2(b.vy, b.vx) + Math.PI / 2);
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = b.color;
+                ctx.drawImage(img, -w / 2, -h / 2, w, h);
+            } else {
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = b.color;
+                ctx.fillStyle = b.color;
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, b.width / 2, 0, Math.PI * 2);
+                ctx.fill();
+            }
             ctx.restore();
         }
+    }
+
+    _enemyBulletKey(color) {
+        const hex = (color || '').replace('#', '');
+        if (hex.length === 6) {
+            const r = parseInt(hex.substr(0, 2), 16);
+            const b = parseInt(hex.substr(4, 2), 16);
+            return b > r ? 'enemy_bullet_blue' : 'enemy_bullet_red';
+        }
+        return 'enemy_bullet_red';
     }
 
     /**
@@ -328,78 +353,18 @@ class Bullet {
     }
 
     /**
-     * 绘制火焰柱 - 多层渐变火焰效果
+     * 绘制火焰柱 - 序列帧动画
      */
     _drawFlame(ctx, b) {
-        const x = b.x;
-        const y = b.y;
-        const w = b.width;
-        const h = b.height;
-        const phase = b.flamePhase;
+        const frame = 1 + (Math.floor(b.flamePhase / 0.6) % 7);
+        const img = Assets.img('flame_' + frame);
+        if (!img) return;
 
-        // 外层发光
-        ctx.shadowBlur = 25;
-        ctx.shadowColor = '#ff4500';
-
-        // 火焰主体 - 从下到上渐变（红→橙→黄）
-        const grad = ctx.createLinearGradient(x, y + h / 2, x, y - h / 2);
-        grad.addColorStop(0, '#ff0000');
-        grad.addColorStop(0.3, '#ff4500');
-        grad.addColorStop(0.6, '#ff8c00');
-        grad.addColorStop(0.85, '#ffd700');
-        grad.addColorStop(1, 'rgba(255, 215, 0, 0.3)');
-        ctx.fillStyle = grad;
-
-        // 火焰形状 - 带锯齿边缘模拟火焰跳动
-        ctx.beginPath();
-        const leftEdge = x - w / 2 + Math.sin(phase) * 2;
-        const rightEdge = x + w / 2 + Math.cos(phase + 1) * 2;
-        const topY = y - h / 2 + Math.sin(phase * 1.5) * 3;
-        const bottomY = y + h / 2;
-
-        ctx.moveTo(leftEdge, bottomY);
-        // 左侧火焰锯齿
-        const segments = 6;
-        for (let i = 0; i <= segments; i++) {
-            const t = i / segments;
-            const py = bottomY - t * h;
-            const wobble = Math.sin(phase + t * 4) * 2;
-            const px = leftEdge + wobble;
-            ctx.lineTo(px, py);
-        }
-        // 顶部火焰尖端
-        ctx.lineTo(x, topY);
-        // 右侧火焰锯齿
-        for (let i = segments; i >= 0; i--) {
-            const t = i / segments;
-            const py = bottomY - t * h;
-            const wobble = Math.sin(phase + 1 + t * 4) * 2;
-            const px = rightEdge + wobble;
-            ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-        ctx.fill();
-
-        // 内部高亮 - 白色核心
-        ctx.shadowBlur = 0;
-        const innerGrad = ctx.createLinearGradient(x, y + h / 2, x, y - h / 2);
-        innerGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
-        innerGrad.addColorStop(0.4, 'rgba(255, 255, 200, 0.4)');
-        innerGrad.addColorStop(0.7, 'rgba(255, 255, 200, 0.6)');
-        innerGrad.addColorStop(1, 'rgba(255, 255, 200, 0)');
-        ctx.fillStyle = innerGrad;
-        ctx.fillRect(x - w / 4, y - h / 2, w / 2, h);
-
-        // 火星粒子
-        ctx.fillStyle = '#ffd700';
-        for (let i = 0; i < 3; i++) {
-            const px = x + Math.sin(phase + i * 2) * (w / 2 - 2);
-            const py = y - h / 2 + Math.sin(phase * 2 + i * 3) * 4 + i * 6;
-            const size = 1 + Math.sin(phase + i) * 0.5;
-            ctx.beginPath();
-            ctx.arc(px, py, size, 0, Math.PI * 2);
-            ctx.fill();
-        }
+        const w = 26;
+        const h = 50;
+        ctx.shadowBlur = 22;
+        ctx.shadowColor = '#ff9a2e';
+        ctx.drawImage(img, b.x - w / 2, b.y - h / 2, w, h);
     }
 
     /**

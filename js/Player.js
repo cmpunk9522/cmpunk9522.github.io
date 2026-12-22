@@ -99,7 +99,7 @@ class Player {
     }
 
     /**
-     * 绘制玩家飞机 - 纯几何图形
+     * 绘制玩家飞机 - 精灵图绘制
      */
     draw(ctx, weaponInfo) {
         if (!this.active) return;
@@ -127,37 +127,16 @@ class Player {
         ctx.closePath();
         ctx.fill();
 
-        // 飞机机身 - 几何绘制
-        ctx.shadowBlur = 20;
-        ctx.shadowColor = weaponInfo.color;
-
-        // 主体 - 蓝色三角战机
-        ctx.fillStyle = '#4a9eff';
-        ctx.beginPath();
-        ctx.moveTo(x, y - 20);           // 机头
-        ctx.lineTo(x + 12, y + 5);       // 右翼
-        ctx.lineTo(x + 8, y + 15);       // 右下
-        ctx.lineTo(x, y + 18);           // 机尾
-        ctx.lineTo(x - 8, y + 15);       // 左下
-        ctx.lineTo(x - 12, y + 5);       // 左翼
-        ctx.closePath();
-        ctx.fill();
-
-        // 驾驶舱
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
-        ctx.beginPath();
-        ctx.moveTo(x, y - 15);
-        ctx.lineTo(x + 6, y + 2);
-        ctx.lineTo(x, y + 5);
-        ctx.lineTo(x - 6, y + 2);
-        ctx.closePath();
-        ctx.fill();
-
-        // 机头灯
-        ctx.fillStyle = 'rgba(100, 200, 255, 0.6)';
-        ctx.beginPath();
-        ctx.arc(x, y - 8, 5, 0, Math.PI * 2);
-        ctx.fill();
+        // 机身精灵
+        const playerImg = Assets.img('player');
+        if (playerImg) {
+            const w = 56;
+            const h = w * playerImg.naturalHeight / playerImg.naturalWidth;
+            ctx.shadowBlur = 18;
+            ctx.shadowColor = weaponInfo.color;
+            ctx.drawImage(playerImg, x - w / 2, y - h / 2 + 1, w, h);
+            ctx.shadowBlur = 0;
+        }
 
         // 护盾效果
         if (weaponInfo.isShield) {

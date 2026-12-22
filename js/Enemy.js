@@ -128,7 +128,7 @@ class Enemy {
     }
 
     /**
-     * 绘制所有敌机 - 纯几何图形
+     * 绘制所有敌机 - 精灵图绘制
      */
     draw(ctx) {
         for (const e of this.enemies) {
@@ -139,32 +139,24 @@ class Enemy {
             const y = e.y;
 
             // 敌机阴影
-            ctx.shadowBlur = 10;
+            ctx.shadowBlur = 12;
             ctx.shadowColor = e.color;
 
-            // 几何绘制敌机
-            ctx.fillStyle = e.color;
-            ctx.beginPath();
-            ctx.moveTo(x, y + e.height / 2);          // 底部
-            ctx.lineTo(x + e.width / 2, y - e.height / 2); // 右上
-            ctx.lineTo(x + e.width / 4, y - e.height / 4); // 右中
-            ctx.lineTo(x, y - e.height / 3);          // 顶部
-            ctx.lineTo(x - e.width / 4, y - e.height / 4); // 左中
-            ctx.lineTo(x - e.width / 2, y - e.height / 2); // 左上
-            ctx.closePath();
-            ctx.fill();
-
-            // 驾驶舱
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
-            ctx.beginPath();
-            ctx.arc(x, y - e.height / 6, e.width / 6, 0, Math.PI * 2);
-            ctx.fill();
+            const img = Assets.img('enemy_' + e.type);
+            let drawW = e.width;
+            let drawH = e.height;
+            if (img) {
+                drawW = e.width * 1.6;
+                drawH = drawW * img.naturalHeight / img.naturalWidth;
+                ctx.drawImage(img, x - drawW / 2, y - drawH / 2, drawW, drawH);
+            }
 
             // 血量条（仅非小型机）
             if (e.type !== 'small' && e.hp < e.maxHp) {
                 const barWidth = e.width;
                 const barHeight = 3;
-                const barY = y - e.height / 2 - 8;
+                const barY = y - drawH / 2 - 8;
+                ctx.shadowBlur = 0;
                 ctx.fillStyle = 'rgba(255, 0, 0, 0.5)';
                 ctx.fillRect(x - barWidth / 2, barY, barWidth, barHeight);
                 ctx.fillStyle = '#2ed573';

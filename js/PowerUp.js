@@ -141,48 +141,52 @@ class PowerUp {
     }
 
     /**
-     * 绘制所有道具 - 纯几何图形
+     * 绘制所有道具 - 精灵图绘制
      */
     draw(ctx) {
         for (const item of this.items) {
             ctx.save();
-            
-            // 发光效果
-            ctx.shadowBlur = 15 + item.glow * 10;
-            ctx.shadowColor = item.color;
+
+            const cx = item.x;
+            const cy = item.y + Math.sin(item.bobPhase) * 3;
 
             // 背景光晕
-            const grad = ctx.createRadialGradient(item.x, item.y, 2, item.x, item.y, 20);
-            grad.addColorStop(0, item.color + '60');
+            const grad = ctx.createRadialGradient(cx, cy, 2, cx, cy, 22);
+            grad.addColorStop(0, item.color + (item.glow > 0.5 ? '80' : '50'));
             grad.addColorStop(1, item.color + '00');
             ctx.fillStyle = grad;
             ctx.beginPath();
-            ctx.arc(item.x, item.y, 20, 0, Math.PI * 2);
+            ctx.arc(cx, cy, 22, 0, Math.PI * 2);
             ctx.fill();
 
-            // 几何绘制宝箱
-            const bobY = Math.sin(item.bobPhase) * 3;
-            
-            // 菱形宝箱
-            ctx.fillStyle = item.color;
-            ctx.strokeStyle = '#fff';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(item.x, item.y - 14 + bobY);
-            ctx.lineTo(item.x + 14, item.y + bobY);
-            ctx.lineTo(item.x, item.y + 14 + bobY);
-            ctx.lineTo(item.x - 14, item.y + bobY);
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-
-            // 图标文字
-            ctx.font = '14px Arial';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillStyle = '#fff';
-            ctx.shadowBlur = 0;
-            ctx.fillText(item.icon, item.x, item.y + bobY);
+            const img = Assets.img('powerup_' + item.type);
+            if (img) {
+                const size = 36;
+                ctx.shadowBlur = 12 + item.glow * 8;
+                ctx.shadowColor = item.color;
+                ctx.drawImage(img, cx - size / 2, cy - size / 2, size, size);
+            } else {
+                // 兜底几何宝箱
+                ctx.shadowBlur = 15 + item.glow * 10;
+                ctx.shadowColor = item.color;
+                ctx.fillStyle = item.color;
+                ctx.strokeStyle = '#fff';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(cx, cy - 14);
+                ctx.lineTo(cx + 14, cy);
+                ctx.lineTo(cx, cy + 14);
+                ctx.lineTo(cx - 14, cy);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+                ctx.shadowBlur = 0;
+                ctx.font = '14px Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = '#fff';
+                ctx.fillText(item.icon, cx, cy);
+            }
 
             ctx.restore();
         }
