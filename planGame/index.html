@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <title>飞机大战 - 星际征途</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- 开始界面 -->
+        <div id="startScreen" class="screen">
+            <h1 class="game-title">⭐ 星际征途 ⭐</h1>
+            <h2 class="game-subtitle">飞机大战</h2>
+            <div class="start-info">
+                <p>🎮 PC: 方向键移动 | 空格射击</p>
+                <p>📱 移动: 触摸拖动 | 自动射击</p>
+            </div>
+            <button id="startBtn" class="btn btn-start">开始游戏</button>
+            <div class="version">v1.0</div>
+        </div>
+
+        <!-- 暂停界面 -->
+        <div id="pauseScreen" class="screen hidden">
+            <h2>⏸ 游戏暂停</h2>
+            <button id="resumeBtn" class="btn">继续游戏</button>
+            <button id="quitBtn" class="btn btn-danger">退出游戏</button>
+        </div>
+
+        <!-- 关卡过渡界面 -->
+        <div id="levelScreen" class="screen hidden">
+            <h2 id="levelTitle">第 1 关</h2>
+            <p id="levelName">🌅 晨曦海岸</p>
+            <p id="levelDesc">击败Boss即可通关！</p>
+            <div class="level-progress">
+                <span>准备中...</span>
+            </div>
+        </div>
+
+        <!-- 结算界面 -->
+        <div id="resultScreen" class="screen hidden">
+            <h2 id="resultTitle">🎉 通关成功！</h2>
+            <div class="result-stats">
+                <p>得分: <span id="resultScore">0</span></p>
+                <p>评级: <span id="resultGrade">S</span></p>
+                <p>击杀: <span id="resultKills">0</span></p>
+                <p>连击: <span id="resultCombo">0</span></p>
+            </div>
+            <button id="nextLevelBtn" class="btn">下一关</button>
+            <button id="restartBtn" class="btn">重新开始</button>
+        </div>
+
+        <!-- 游戏结束界面 -->
+        <div id="gameOverScreen" class="screen hidden">
+            <h2>💀 游戏结束</h2>
+            <p>最终得分: <span id="finalScore">0</span></p>
+            <p>到达关卡: <span id="finalLevel">1</span></p>
+            <button id="retryBtn" class="btn">重新开始</button>
+        </div>
+
+        <!-- HUD -->
+        <div id="hud" class="hidden">
+            <div class="hud-top">
+                <div class="hud-score">🏆 <span id="scoreDisplay">0</span></div>
+                <div class="hud-level">关卡 <span id="levelDisplay">1</span>/5</div>
+                <div class="hud-hp">
+                    <span class="hp-icon">❤️</span>
+                    <div class="hp-bar">
+                        <div class="hp-fill" id="hpFill"></div>
+                    </div>
+                    <span id="hpText">100</span>
+                </div>
+            </div>
+            <div class="hud-weapon">
+                武器: <span id="weaponDisplay">基础子弹</span>
+                <div class="weapon-timer-bar" id="weaponTimerBar"></div>
+            </div>
+            <div id="shieldIndicator" class="shield-indicator hidden">🛡️ <span id="shieldCount">3</span></div>
+            <div class="hud-energy">
+                能量: <div class="energy-bar">
+                    <div class="energy-fill" id="energyFill"></div>
+                </div>
+                <span id="energyText">0%</span>
+            </div>
+            <div class="hud-boss hidden" id="bossHud">
+                <span id="bossName">Boss</span>
+                <div class="boss-hp-bar">
+                    <div class="boss-hp-fill" id="bossHpFill"></div>
+                </div>
+            </div>
+            <div class="hud-combo hidden" id="comboDisplay">
+                🔥 Combo x<span id="comboCount">0</span>
+            </div>
+            <!-- 大招按钮 -->
+            <button id="ultimateBtn" class="ultimate-btn" title="大招 (E键)">⚡</button>
+            <div id="ultimateReady" class="ultimate-ready hidden">⚡ 大招就绪</div>
+        </div>
+    </div>
+
+    <script src="js/Background.js"></script>
+    <script src="js/Particle.js"></script>
+    <script src="js/Bullet.js"></script>
+    <script src="js/Weapon.js"></script>
+    <script src="js/PowerUp.js"></script>
+    <script src="js/Player.js"></script>
+    <script src="js/Enemy.js"></script>
+    <script src="js/Boss.js"></script>
+    <script src="js/levels/LevelManager.js"></script>
+    <script src="js/levels/Level1.js"></script>
+    <script src="js/levels/Level2.js"></script>
+    <script src="js/levels/Level3.js"></script>
+    <script src="js/levels/Level4.js"></script>
+    <script src="js/levels/Level5.js"></script>
+    <script src="js/UI.js"></script>
+    <script src="js/SoundManager.js"></script>
+    <script src="js/TouchControl.js"></script>
+    <script src="js/Game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

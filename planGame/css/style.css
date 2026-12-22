@@ -1,0 +1,494 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+    color: #fff;
+}
+
+#gameContainer {
+    position: relative;
+    width: 480px;
+    height: 720px;
+    background: #111;
+    border: 2px solid #333;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(0, 100, 255, 0.2);
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+}
+
+/* ===== 通用界面 ===== */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 10;
+    transition: opacity 0.3s ease;
+}
+
+.screen.hidden {
+    display: none;
+    opacity: 0;
+}
+
+/* ===== 按钮 ===== */
+.btn {
+    padding: 12px 40px;
+    margin: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    border: 2px solid #4a9eff;
+    background: rgba(74, 158, 255, 0.2);
+    color: #fff;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 180px;
+    text-align: center;
+}
+
+.btn:hover {
+    background: rgba(74, 158, 255, 0.5);
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(74, 158, 255, 0.4);
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.btn-start {
+    background: linear-gradient(135deg, #4a9eff, #6c5ce7);
+    border-color: #6c5ce7;
+    font-size: 24px;
+    padding: 16px 60px;
+    animation: pulse 2s infinite;
+}
+
+.btn-danger {
+    border-color: #ff4757;
+    background: rgba(255, 71, 87, 0.2);
+}
+
+.btn-danger:hover {
+    background: rgba(255, 71, 87, 0.5);
+    box-shadow: 0 0 20px rgba(255, 71, 87, 0.4);
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(74, 158, 255, 0.4); }
+    50% { box-shadow: 0 0 40px rgba(74, 158, 255, 0.8); }
+}
+
+/* ===== 开始界面 ===== */
+.game-title {
+    font-size: 42px;
+    background: linear-gradient(135deg, #ffd700, #ff6b6b, #4a9eff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 5px;
+    text-shadow: none;
+}
+
+.game-subtitle {
+    font-size: 24px;
+    color: #aaa;
+    margin-bottom: 30px;
+}
+
+.start-info {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.start-info p {
+    color: #888;
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+.version {
+    position: absolute;
+    bottom: 15px;
+    color: #555;
+    font-size: 12px;
+}
+
+/* ===== 关卡过渡界面 ===== */
+#levelTitle {
+    font-size: 36px;
+    color: #ffd700;
+    margin-bottom: 10px;
+}
+
+#levelName {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+#levelDesc {
+    color: #aaa;
+    font-size: 16px;
+}
+
+.level-progress {
+    margin-top: 20px;
+    color: #4a9eff;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* ===== 结算界面 ===== */
+#resultTitle {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.result-stats p {
+    font-size: 20px;
+    margin: 8px 0;
+    color: #ccc;
+}
+
+.result-stats span {
+    color: #ffd700;
+    font-weight: bold;
+}
+
+#resultGrade {
+    font-size: 48px !important;
+}
+
+/* ===== 游戏结束界面 ===== */
+#gameOverScreen h2 {
+    font-size: 36px;
+    color: #ff4757;
+    margin-bottom: 20px;
+}
+
+#gameOverScreen p {
+    font-size: 18px;
+    margin: 5px 0;
+    color: #ccc;
+}
+
+#gameOverScreen span {
+    color: #ffd700;
+}
+
+/* ===== HUD ===== */
+#hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 8px 12px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+#hud.hidden {
+    display: none;
+}
+
+.hud-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+}
+
+.hud-score {
+    color: #ffd700;
+}
+
+.hud-level {
+    color: #4a9eff;
+}
+
+.hud-hp {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+}
+
+.hp-icon {
+    font-size: 14px;
+}
+
+.hp-bar {
+    width: 80px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 71, 87, 0.3);
+}
+
+.hp-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #ff4757, #ff6b6b, #ffd700);
+    border-radius: 4px;
+    transition: width 0.2s ease;
+}
+
+#hpText {
+    font-size: 12px;
+    color: #ff6b6b;
+    min-width: 24px;
+    text-align: right;
+}
+
+.hud-weapon {
+    margin-top: 4px;
+    font-size: 13px;
+    color: #aaa;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+}
+
+.weapon-timer-bar {
+    width: 100%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    margin-top: 2px;
+    overflow: hidden;
+}
+
+.weapon-timer-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff6b6b, #ffd700);
+    border-radius: 2px;
+    transition: width 0.1s linear;
+}
+
+.hud-energy {
+    margin-top: 4px;
+    font-size: 13px;
+    color: #aaa;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+}
+
+.energy-bar {
+    width: 100px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.energy-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #4a9eff, #a29bfe);
+    border-radius: 4px;
+    transition: width 0.2s ease;
+}
+
+#energyText {
+    font-size: 12px;
+    color: #4a9eff;
+}
+
+/* Boss HUD */
+.hud-boss {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 80%;
+}
+
+.hud-boss.hidden {
+    display: none;
+}
+
+#bossName {
+    font-size: 18px;
+    font-weight: bold;
+    color: #ff4757;
+    text-shadow: 0 0 20px rgba(255, 71, 87, 0.5);
+}
+
+.boss-hp-bar {
+    width: 100%;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    margin-top: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 71, 87, 0.3);
+}
+
+.boss-hp-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #ff4757, #ff6b6b);
+    border-radius: 6px;
+    transition: width 0.3s ease;
+}
+
+/* Combo */
+.hud-combo {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 28px;
+    font-weight: bold;
+    color: #ffd700;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    animation: comboAnim 0.3s ease;
+}
+
+.hud-combo.hidden {
+    display: none;
+}
+
+@keyframes comboAnim {
+    0% { transform: translateX(-50%) scale(1.5); opacity: 0; }
+    100% { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+
+/* ===== 大招按钮 ===== */
+.ultimate-btn {
+    position: absolute;
+    bottom: 20px;
+    right: 15px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 3px solid rgba(100, 200, 255, 0.3);
+    background: rgba(0, 0, 0, 0.5);
+    color: rgba(100, 200, 255, 0.4);
+    font-size: 28px;
+    cursor: pointer;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.ultimate-btn:active {
+    transform: scale(0.9);
+}
+
+.ultimate-btn.ready {
+    border-color: #ffd700;
+    background: rgba(255, 215, 0, 0.15);
+    color: #ffd700;
+    animation: ultimatePulse 1s infinite;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+@keyframes ultimatePulse {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(255, 215, 0, 0.6);
+        transform: scale(1.1);
+    }
+}
+
+/* ===== 大招就绪提示 ===== */
+.ultimate-ready {
+    position: absolute;
+    bottom: 90px;
+    right: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffd700;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+    animation: readyTextPulse 0.8s infinite;
+    z-index: 20;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.ultimate-ready.hidden {
+    display: none;
+}
+
+@keyframes readyTextPulse {
+    0%, 100% { opacity: 1; transform: translateY(0); }
+    50% { opacity: 0.6; transform: translateY(-3px); }
+}
+
+/* ===== 护盾指示器 ===== */
+.shield-indicator {
+    position: absolute;
+    top: 60px;
+    right: 12px;
+    font-size: 14px;
+    color: #2ed573;
+    text-shadow: 0 0 15px rgba(46, 213, 115, 0.5);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    z-index: 6;
+    pointer-events: none;
+    animation: shieldGlow 1.5s infinite;
+}
+
+.shield-indicator.hidden {
+    display: none;
+}
+
+#shieldCount {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+@keyframes shieldGlow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
