@@ -21,6 +21,7 @@
 
             // 显示开始界面
             ui.showStartScreen();
+            game.sound.playBGM('menu');
 
             // 窗口大小变化适配
             function handleResize() {

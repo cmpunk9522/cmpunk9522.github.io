@@ -139,6 +139,7 @@ class Game {
         const info = this.levelManager.getLevelInfo(level);
         this.ui.showLevelIntro(level, info);
         this.state = 'levelIntro';
+        this.sound.playBGM('level');
     }
 
     /**
@@ -149,10 +150,12 @@ class Game {
             this.paused = true;
             this.state = 'paused';
             this.ui.showPause();
+            this.sound.pauseBGM();
         } else if (this.state === 'paused') {
             this.paused = false;
             this.state = 'playing';
             this.ui.hidePause();
+            this.sound.resumeBGM();
         }
     }
 
@@ -166,6 +169,7 @@ class Game {
         this.ui.hideHUD();
         this.ui.showStartScreen();
         this.touch.disable();
+        this.sound.playBGM('menu');
     }
 
     /**
@@ -272,6 +276,7 @@ class Game {
         } else if (levelAction === 'spawn_boss') {
             this.boss.createBoss(this.levelManager.currentLevel, this.width);
             this.sound.playBossAppear();
+            this.sound.playBGM('boss');
         } else if (levelAction === 'level_clear') {
             this._onLevelClear();
         }
@@ -310,6 +315,7 @@ class Game {
         );
         this.score += result.score;
         this.levelManager.totalKills += result.kills;
+        if (result.kills > 0) this.sound.playExplosion();
 
         // 碰撞检测：玩家子弹 vs Boss
         if (this.boss.active && this.boss.boss) {
@@ -360,6 +366,7 @@ class Game {
                                 `+${Math.floor(enemy.score * (1 + this.player.combo * 0.1))}`);
                             this.powerUp.tryDrop(enemy.x, enemy.y);
                             this.enemy.enemies.splice(i, 1);
+                            this.sound.playExplosion();
                         }
                     }
                 }
@@ -550,7 +557,7 @@ class Game {
             }
         } else {
             // 护盾抵挡
-            this.sound.playHit();
+            this.sound.playShieldHit();
             this.particle.createExplosion(this.player.x, this.player.y, '#2ed573', 10);
         }
     }
@@ -578,6 +585,7 @@ class Game {
      * 关卡结算
      */
     _onLevelClear() {
+        this.sound.stopBGM();
         const result = this.levelManager.calculateGrade(
             this.player, this.score, this.levelManager.totalKills
         );
@@ -604,6 +612,7 @@ class Game {
     _onGameOver() {
         this.gameOver = true;
         this.state = 'gameOver';
+        this.sound.stopBGM();
         this.ui.hideHUD();
         this.ui.showGameOver(this.totalScore + this.score, this.levelManager.currentLevel);
     }
